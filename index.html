@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<style>
+body{
+    margin:0;
+    text-align:center;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+    color:white;
+}
+
+/* Container */
+.container{
+    margin-top:3%;
+}
+
+h1{
+    font-size:50px;
+}
+
+h2{
+    font-size:40px;
+    color:yellow;
+}
+
+/* FOTO */
+.photo{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid white;
+    box-shadow:0 0 20px rgba(255,255,255,0.8);
+    animation:float 3s ease-in-out infinite;
+    margin:15px 0;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* Kartun */
+.cartoon{
+    font-size:70px;
+    animation:jump 1s infinite;
+}
+
+@keyframes jump{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+    100%{transform:translateY(0);}
+}
+
+/* Kue */
+.cake{
+    position:relative;
+    width:200px;
+    height:120px;
+    background:#ffb347;
+    margin:20px auto;
+    border-radius:10px;
+}
+
+.cake:before{
+    content:'';
+    position:absolute;
+    top:-40px;
+    left:50%;
+    transform:translateX(-50%);
+    width:150px;
+    height:40px;
+    background:#fff;
+    border-radius:10px;
+}
+
+/* Lilin */
+.candle{
+    position:absolute;
+    top:-70px;
+    left:50%;
+    transform:translateX(-50%);
+    width:10px;
+    height:40px;
+    background:blue;
+}
+
+.flame{
+    position:absolute;
+    top:-15px;
+    left:50%;
+    transform:translateX(-50%);
+    width:15px;
+    height:15px;
+    background:orange;
+    border-radius:50%;
+    animation:flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker{
+    from{opacity:1;}
+    to{opacity:0.4;}
+}
+
+/* Balon */
+.balloon{
+    position:absolute;
+    bottom:-100px;
+    width:40px;
+    height:60px;
+    border-radius:50%;
+    animation:rise 8s infinite ease-in;
+}
+
+@keyframes rise{
+    from{bottom:-100px;}
+    to{bottom:100%;}
+}
+
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<div class="container">
+    <h1>🎂 Happy Birthday 🎉</h1>
+    <h2>✨ NAMA_KAMU ✨</h2>
+
+    <!-- FOTO -->
+    <img src="gambar.jpg" class="photo">
+
+    <div class="cartoon">🥳</div>
+
+    <div class="cake">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <p>Klik layar untuk mulai lagu 🎵</p>
+</div>
+
+<audio id="music" loop>
+    <source src="happybirthday.mp4" type="audio/mp4">
+</audio>
+
+<script>
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* Balon */
+for(let i=0;i<20;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background="hsl("+Math.random()*360+",70%,60%)";
+    b.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
